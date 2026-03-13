@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard | FatShe™</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+</head>
+<body>
+<script src="../js/auth.js"></script>
+<script>
+  // Auth guard — customer only
+  (function() {
+    if (!requireAuth()) return;
+    const u = getUser();
+    // Admins trying to access customer dashboard → redirect to admin
+    if (u && u.role === 'admin') {
+      window.location.href = 'admin.html';
+    }
+  })();
+</script>
+
+<header class="nav">
+  <a href="../index.html" class="nav-brand"><div class="nav-brand-icon"><span class="material-symbols-outlined">local_shipping</span></div>FatShe™</a>
+  <nav class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="dashboard.html" class="active">My Dashboard</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" onclick="showToast('3 new notifications','info')" style="position:relative;">
+      <span class="material-symbols-outlined">notifications</span>
+      <div class="notif-dot-absolute"></div>
+    </button>
+    <div class="nav-auth-slot"></div>
+    <button id="mobile-menu-btn" style="background:none;border:none;cursor:pointer;padding:0.25rem;"><span class="material-symbols-outlined" style="font-size:1.5rem;">menu</span></button>
+  </div>
+</header>
+
+<main style="max-width:80rem;margin:0 auto;padding:2rem;display:grid;grid-template-columns:1fr 320px;gap:2rem;align-items:start;">
+  <div style="display:flex;flex-direction:column;gap:1.5rem;">
+    <div>
+      <h1 style="font-size:1.875rem;font-weight:900;letter-spacing:-0.02em;margin-bottom:0.25rem;" id="dash-greeting">Welcome back!</h1>
+      <p style="color:#64748b;font-size:0.9rem;">Active Tracking ID: <span style="font-family:monospace;font-weight:700;color:var(--primary);">FT-8829-XQ</span> &bull; Estimated Arrival: Today, 5:30 PM</p>
+    </div>
+
+    <!-- Live Map – Delhi to Noida -->
+    <div style="border-radius:1rem;overflow:hidden;height:320px;position:relative;box-shadow:0 4px 20px rgba(0,0,0,0.1);">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d224092.32!2d77.2090!3d28.6139!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x390cfd5b347eb62d%3A0x52c2b7494e204dce!2sKapil+Vihar%2C+Delhi!3m2!1d28.71!2d77.13!4m5!1s0x390ce5a43173357b%3A0x37ffce30c87cc03f!2sNoida%2C+Uttar+Pradesh!3m2!1d28.5355!2d77.391!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="320" style="border:0;display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div style="position:absolute;top:1rem;left:1rem;background:white;border-radius:0.625rem;padding:0.625rem 1rem;box-shadow:0 4px 16px rgba(0,0,0,0.15);z-index:10;">
+        <div style="font-size:0.65rem;color:#64748b;font-weight:700;text-transform:uppercase;margin-bottom:0.125rem;">Live Location</div>
+        <div style="font-weight:800;font-size:0.875rem;color:#0f172a;">Kapil Vihar → Noida</div>
+      </div>
+      <div style="position:absolute;top:1rem;right:1rem;display:flex;flex-direction:column;gap:0.375rem;z-index:10;">
+        <button class="map-zoom-btn" onclick="showToast('Zoomed in','info')"><span class="material-symbols-outlined" style="font-size:1.1rem;">add</span></button>
+        <button class="map-zoom-btn" onclick="showToast('Zoomed out','info')"><span class="material-symbols-outlined" style="font-size:1.1rem;">remove</span></button>
+        <button class="map-zoom-btn accent" onclick="showToast('Location refreshed!','info')"><span class="material-symbols-outlined" style="font-size:1.1rem;">my_location</span></button>
+      </div>
+    </div>
+
+    <!-- Shipment Progress -->
+    <div class="card card-p" style="border:none;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+      <h3 style="font-size:1rem;font-weight:800;margin-bottom:1.25rem;">Shipment Progress</h3>
+      <div class="stepper" style="margin-bottom:1.5rem;">
+        <div class="step"><div class="step-line done"></div><div class="step-icon done"><span class="material-symbols-outlined">inventory_2</span></div><div class="step-label done">Packed</div></div>
+        <div class="step"><div class="step-line pending"></div><div class="step-icon active"><span class="material-symbols-outlined">local_shipping</span></div><div class="step-label active">In Transit</div></div>
+        <div class="step"><div class="step-icon pending"><span class="material-symbols-outlined">check_circle</span></div><div class="step-label pending">Delivered</div></div>
+      </div>
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:0.625rem;padding:0.875rem 1rem;display:flex;align-items:center;gap:0.75rem;font-size:0.875rem;color:#1e40af;">
+        <span class="material-symbols-outlined" style="color:#0a66c2;flex-shrink:0;">info</span>
+        Driver <strong>Rajesh Kumar</strong> is 12 km from your delivery address. Expected in ~35 minutes.
+      </div>
+    </div>
+
+    <!-- Booking History -->
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h3 style="font-size:1.125rem;font-weight:800;">Booking History</h3>
+        <button data-action="view-all" style="background:none;border:none;color:var(--primary);font-size:0.875rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:0.25rem;font-family:inherit;">View All <span class="material-symbols-outlined" style="font-size:0.875rem;">arrow_forward</span></button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <div class="card" style="padding:1rem;display:flex;align-items:center;justify-content:space-between;border:none;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <div style="padding:0.625rem;background:#dcfce7;color:#16a34a;border-radius:0.5rem;"><span class="material-symbols-outlined">task_alt</span></div>
+            <div><div style="font-weight:700;font-size:0.9rem;">#FT-7742-BJ</div><div style="font-size:0.8rem;color:#94a3b8;">Delivered · Oct 18, 2024 · Delhi → Mumbai</div></div>
+          </div>
+          <div style="text-align:right;"><div style="font-weight:800;">₹14,500</div><div data-action="download-invoice" style="font-size:0.75rem;color:var(--primary);font-weight:600;cursor:pointer;">Download Invoice</div></div>
+        </div>
+        <div class="card" style="padding:1rem;display:flex;align-items:center;justify-content:space-between;border:none;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <div style="padding:0.625rem;background:#dcfce7;color:#16a34a;border-radius:0.5rem;"><span class="material-symbols-outlined">task_alt</span></div>
+            <div><div style="font-weight:700;font-size:0.9rem;">#FT-6621-LK</div><div style="font-size:0.8rem;color:#94a3b8;">Delivered · Oct 12, 2024 · Noida → Bangalore</div></div>
+          </div>
+          <div style="text-align:right;"><div style="font-weight:800;">₹22,000</div><div data-action="download-invoice" style="font-size:0.75rem;color:var(--primary);font-weight:600;cursor:pointer;">Download Invoice</div></div>
+        </div>
+        <div class="card" style="padding:1rem;display:flex;align-items:center;justify-content:space-between;border:none;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <div style="padding:0.625rem;background:#fef9c3;color:#a16207;border-radius:0.5rem;"><span class="material-symbols-outlined">schedule</span></div>
+            <div><div style="font-weight:700;font-size:0.9rem;">#FT-8829-XQ</div><div style="font-size:0.8rem;color:#94a3b8;">In Transit · Delhi → Noida</div></div>
+          </div>
+          <div style="text-align:right;"><div style="font-weight:800;">₹4,800</div><span class="badge badge-warning">Active</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right sidebar -->
+  <div style="display:flex;flex-direction:column;gap:1.25rem;position:sticky;top:5rem;">
+    <div style="background:linear-gradient(135deg,var(--primary),#0891b2);border-radius:1rem;padding:1.5rem;color:white;">
+      <h3 style="font-size:1rem;font-weight:800;margin-bottom:1rem;">Quick Actions</h3>
+      <div style="display:flex;flex-direction:column;gap:0.625rem;">
+        <button data-action="download-invoice" style="display:flex;align-items:center;gap:0.75rem;background:rgba(255,255,255,0.12);border:none;border-radius:0.5rem;padding:0.75rem 1rem;color:white;cursor:pointer;font-size:0.875rem;font-weight:600;width:100%;transition:background 0.2s;font-family:inherit;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'"><span class="material-symbols-outlined">description</span> Download Invoice</button>
+        <button data-action="reschedule" style="display:flex;align-items:center;gap:0.75rem;background:rgba(255,255,255,0.12);border:none;border-radius:0.5rem;padding:0.75rem 1rem;color:white;cursor:pointer;font-size:0.875rem;font-weight:600;width:100%;transition:background 0.2s;font-family:inherit;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'"><span class="material-symbols-outlined">calendar_month</span> Reschedule Delivery</button>
+        <button data-action="contact-support" style="display:flex;align-items:center;gap:0.75rem;background:rgba(255,255,255,0.12);border:none;border-radius:0.5rem;padding:0.75rem 1rem;color:white;cursor:pointer;font-size:0.875rem;font-weight:600;width:100%;transition:background 0.2s;font-family:inherit;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'"><span class="material-symbols-outlined">support_agent</span> Contact Support</button>
+      </div>
+    </div>
+
+    <div class="card card-p" style="border:none;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+      <h3 style="font-size:1rem;font-weight:800;margin-bottom:1.25rem;">Current Order</h3>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div><div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;margin-bottom:0.25rem;">Pickup</div><div style="font-size:0.875rem;font-weight:600;">Kapil Vihar, Pitampura, Delhi – 110034</div></div>
+        <div><div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;margin-bottom:0.25rem;">Delivery</div><div style="font-size:0.875rem;font-weight:600;">Sector 18, Noida, UP – 201301</div></div>
+        <hr style="border:none;border-top:1px solid var(--border);" />
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.875rem;color:#64748b;">Weight</span><span style="font-size:0.875rem;font-weight:700;">142.5 kg</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.875rem;color:#64748b;">Service</span><span class="badge badge-primary">Express</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.875rem;color:#64748b;">Total</span><span style="font-size:0.875rem;font-weight:800;color:#0f172a;">₹4,800</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.875rem;color:#64748b;">Insurance</span><span style="font-size:0.875rem;font-weight:700;color:#16a34a;">Active ✓</span></div>
+      </div>
+    </div>
+
+    <div class="promo-card">
+      <div style="position:relative;z-index:1;">
+        <div class="promo-tag">FatShe Prime</div>
+        <h4 style="font-size:1.0625rem;font-weight:800;margin-bottom:0.5rem;">Upgrade to Business Plus</h4>
+        <p style="font-size:0.8rem;color:#94a3b8;line-height:1.6;margin-bottom:1rem;">Get 15% off all inter-state shipments and a dedicated account manager.</p>
+        <button data-action="learn-more" class="btn btn-primary" style="font-size:0.8125rem;padding:0.5rem 1rem;font-family:inherit;">₹1,999/mo — Learn More</button>
+      </div>
+      <span class="material-symbols-outlined promo-icon">workspace_premium</span>
+    </div>
+
+    <div class="card card-p" style="padding:1.25rem;border:none;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+      <h3 style="font-size:0.875rem;font-weight:800;margin-bottom:0.875rem;">Need Help?</h3>
+      <div style="display:flex;gap:0.5rem;">
+        <a href="tel:8097631623" class="btn" style="flex:1;justify-content:center;background:#eff6ff;color:#0a66c2;font-size:0.8rem;font-family:inherit;"><span class="material-symbols-outlined" style="font-size:0.9rem;">call</span>Airtel</a>
+        <a href="tel:8121951331" class="btn" style="flex:1;justify-content:center;background:#f0fdf4;color:#16a34a;font-size:0.8rem;font-family:inherit;"><span class="material-symbols-outlined" style="font-size:0.9rem;">call</span>Jio</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer style="border-top:1px solid var(--border);background:white;padding:1.5rem 2rem;text-align:center;">
+  <p style="font-size:0.875rem;color:#94a3b8;">© 2024 FatShe™ Logistics Solutions · <a href="tel:8121951331" style="color:var(--primary);">8121951331</a> · <a href="../index.html#contact" style="color:var(--primary);">Contact</a></p>
+</footer>
+
+<!-- AI Chat -->
+<div class="ai-chat-widget">
+  <div class="ai-chat-window" id="ai-chat-window">
+    <div class="ai-chat-header"><div style="display:flex;align-items:center;gap:0.75rem;"><div class="ai-chat-avatar"><span class="material-symbols-outlined" style="font-size:1rem;">smart_toy</span></div><div class="ai-chat-meta"><h5>FatShe AI</h5><p>Your Assistant</p></div></div><button class="ai-chat-close"><span class="material-symbols-outlined">close</span></button></div>
+    <div class="ai-chat-messages"><div class="chat-bubble"><div class="bubble-content">Hello! Track your shipment, download invoices, or ask anything!</div><div class="bubble-time">Just now</div></div></div>
+    <div class="ai-chat-input"><input type="text" placeholder="Type your message..." /><button><span class="material-symbols-outlined" style="font-size:1rem;">send</span></button></div>
+  </div>
+  <button class="ai-chat-btn" id="ai-chat-btn"><span class="material-symbols-outlined">chat_bubble</span><div class="ai-chat-badge"></div></button>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+  // Personalize greeting
+  const u = getUser();
+  if (u) {
+    const el = document.getElementById('dash-greeting');
+    if (el) el.textContent = 'Welcome back, ' + u.name.split(' ')[0] + '!';
+  }
+</script>
+</body>
+</html>

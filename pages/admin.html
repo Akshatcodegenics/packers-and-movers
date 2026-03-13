@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | FatShe™</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    body{font-family:'Plus Jakarta Sans',sans-serif;}
+    .stat-icon.purple{background:#f3e8ff;color:#7c3aed;}
+    .stat-icon.blue{background:#dbeafe;color:#1d4ed8;}
+    .stat-icon.orange{background:#ffedd5;color:#c2410c;}
+    .stat-icon.green{background:#dcfce7;color:#15803d;}
+    /* Admin sidebar active */
+    .sidebar-link.active{background:rgba(255,255,255,0.18)!important;color:white!important;}
+    /* Sidebar styling */
+    .sidebar-link{transition:background 0.18s;}
+    /* Admin badge in header */
+    .admin-badge{background:rgba(124,58,237,0.15);color:#7c3aed;border:1px solid rgba(124,58,237,0.3);padding:0.25rem 0.75rem;border-radius:9999px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;}
+  </style>
+</head>
+<body>
+<script src="../js/auth.js"></script>
+<script>
+  // ADMIN ONLY guard
+  requireAdmin();
+</script>
+
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><span class="material-symbols-outlined">local_shipping</span></div>
+      <div class="sidebar-title"><h1>FatShe™</h1><p>Admin Portal</p></div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="admin.html" class="sidebar-link active"><span class="material-symbols-outlined">dashboard</span> Dashboard</a>
+      <a href="#" class="sidebar-link" onclick="showToast('Bookings: 12 new today, 5 pending','info');return false;"><span class="material-symbols-outlined">calendar_today</span> Bookings</a>
+      <a href="#" class="sidebar-link" onclick="showToast('Fleet: 42 active trucks, 8 idle','info');return false;"><span class="material-symbols-outlined">minor_crash</span> Fleet Management</a>
+      <a href="#" class="sidebar-link" onclick="showToast('Revenue: ₹2,83,000 this week','info');return false;"><span class="material-symbols-outlined">payments</span> Revenue & Billing</a>
+      <a href="#" class="sidebar-link" onclick="showToast('Drivers: 38 on duty, 4 off today','info');return false;"><span class="material-symbols-outlined">group</span> Drivers</a>
+      <a href="services.html" class="sidebar-link"><span class="material-symbols-outlined">home_work</span> Services</a>
+      <div class="sidebar-section-label">System</div>
+      <a href="#" class="sidebar-link" onclick="showToast('Settings panel — contact IT admin','info');return false;"><span class="material-symbols-outlined">settings</span> Settings</a>
+      <a href="tel:8121951331" class="sidebar-link"><span class="material-symbols-outlined">help</span> Support Line</a>
+      <a href="../index.html" class="sidebar-link"><span class="material-symbols-outlined">home</span> Main Website</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div style="width:2.5rem;height:2.5rem;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:1rem;" id="admin-avatar">A</div>
+        <div><div class="sidebar-user-name" id="admin-name">Admin</div><div class="sidebar-user-role">Administrator</div></div>
+      </div>
+      <button onclick="logout()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:0.5rem;padding:0.5rem 1rem;color:rgba(255,255,255,0.7);cursor:pointer;font-size:0.8rem;font-weight:600;width:100%;margin-top:0.75rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;transition:background 0.2s;font-family:inherit;" onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
+        <span class="material-symbols-outlined" style="font-size:1rem;">logout</span> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <div class="search-bar">
+        <span class="material-symbols-outlined">search</span>
+        <input type="text" placeholder="Search bookings, trucks, drivers..." onkeydown="if(event.key==='Enter'){showToast('Searching: '+this.value,'info');}" style="font-family:inherit;" />
+      </div>
+      <div class="dashboard-header-actions">
+        <span class="admin-badge">Admin</span>
+        <button class="icon-btn" onclick="showToast('3 new notifications: 2 bookings + 1 payment received','info')" style="position:relative;">
+          <span class="material-symbols-outlined">notifications</span><div class="notif-dot"></div>
+        </button>
+        <div style="width:1px;height:2rem;background:var(--border);"></div>
+        <button class="btn btn-primary btn-new-booking" style="gap:0.375rem;font-size:0.875rem;font-family:inherit;">
+          <span class="material-symbols-outlined" style="font-size:1rem;">add</span> New Booking
+        </button>
+      </div>
+    </header>
+
+    <div class="dashboard-content">
+
+      <!-- Welcome bar -->
+      <div style="background:linear-gradient(135deg,#7c3aed,#a855f7);border-radius:1rem;padding:1.25rem 1.5rem;color:white;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <span class="material-symbols-outlined" style="font-size:2rem;opacity:0.8;">admin_panel_settings</span>
+          <div><div style="font-weight:800;font-size:1.125rem;" id="admin-welcome">Welcome, Admin!</div><div style="opacity:0.75;font-size:0.875rem;">Admin-only portal · Delhi NCR Operations</div></div>
+        </div>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <div style="text-align:center;background:rgba(255,255,255,0.12);border-radius:0.625rem;padding:0.5rem 1rem;"><div style="font-size:1.25rem;font-weight:900;">42</div><div style="font-size:0.7rem;opacity:0.7;">Active Trucks</div></div>
+          <div style="text-align:center;background:rgba(255,255,255,0.12);border-radius:0.625rem;padding:0.5rem 1rem;"><div style="font-size:1.25rem;font-weight:900;">38</div><div style="font-size:0.7rem;opacity:0.7;">Drivers On Duty</div></div>
+          <div style="text-align:center;background:rgba(255,255,255,0.12);border-radius:0.625rem;padding:0.5rem 1rem;"><div style="font-size:1.25rem;font-weight:900;">₹9.8L</div><div style="font-size:0.7rem;opacity:0.7;">This Month</div></div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid-4" style="margin-bottom:2rem;">
+        <div class="stat-card">
+          <div class="stat-card-header"><div class="stat-icon blue"><span class="material-symbols-outlined">calendar_month</span></div><span class="stat-change up">+12.5%</span></div>
+          <div class="stat-label">Total Bookings</div><div class="stat-value">1,284</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header"><div class="stat-icon orange"><span class="material-symbols-outlined">local_shipping</span></div><span class="stat-change neutral">92% Util.</span></div>
+          <div class="stat-label">Active Trucks</div><div class="stat-value">42/50</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header"><div class="stat-icon green"><span class="material-symbols-outlined">payments</span></div><span class="stat-change up">+8.2%</span></div>
+          <div class="stat-label">Monthly Revenue</div><div class="stat-value">₹9.8L</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header"><div class="stat-icon purple"><span class="material-symbols-outlined">star</span></div><span class="stat-change up">+0.2</span></div>
+          <div class="stat-label">Average Rating</div><div class="stat-value">4.8/5</div>
+        </div>
+      </div>
+
+      <!-- Chart + Map -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem;">
+        <div class="card card-p" style="border:none;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+            <h3 style="font-size:1rem;font-weight:800;">Weekly Revenue</h3>
+            <span style="font-size:0.875rem;color:#64748b;">This Week: <strong style="color:#16a34a;">₹2,83,000</strong></span>
+          </div>
+          <div style="position:relative;height:140px;display:flex;align-items:flex-end;gap:0.5rem;">
+            <div id="chart-tooltip" style="position:absolute;top:-2rem;left:50%;transform:translateX(-50%);background:#0f172a;color:white;padding:0.25rem 0.75rem;border-radius:0.375rem;font-size:0.75rem;opacity:0;transition:opacity 0.2s;white-space:nowrap;pointer-events:none;z-index:10;"></div>
+            <div class="chart-bar" style="flex:1;background:var(--primary);height:44%;border-radius:0.375rem 0.375rem 0 0;opacity:0.6;cursor:pointer;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'"></div>
+            <div class="chart-bar" style="flex:1;background:var(--primary);height:64%;border-radius:0.375rem 0.375rem 0 0;opacity:0.7;cursor:pointer;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'"></div>
+            <div class="chart-bar" style="flex:1;background:var(--primary);height:56%;border-radius:0.375rem 0.375rem 0 0;opacity:0.6;cursor:pointer;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'"></div>
+            <div class="chart-bar" style="flex:1;background:var(--primary);height:85%;border-radius:0.375rem 0.375rem 0 0;opacity:0.8;cursor:pointer;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'"></div>
+            <div class="chart-bar" style="flex:1;background:var(--primary);height:100%;border-radius:0.375rem 0.375rem 0 0;cursor:pointer;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'"></div>
+            <div class="chart-bar" style="flex:1;background:var(--primary);height:52%;border-radius:0.375rem 0.375rem 0 0;opacity:0.6;cursor:pointer;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'"></div>
+            <div class="chart-bar" style="flex:1;background:var(--primary);height:32%;border-radius:0.375rem 0.375rem 0 0;opacity:0.4;cursor:pointer;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.4'"></div>
+          </div>
+          <div style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+            <div style="flex:1;text-align:center;font-size:0.65rem;color:#94a3b8;">Mon</div><div style="flex:1;text-align:center;font-size:0.65rem;color:#94a3b8;">Tue</div><div style="flex:1;text-align:center;font-size:0.65rem;color:#94a3b8;">Wed</div><div style="flex:1;text-align:center;font-size:0.65rem;color:#94a3b8;">Thu</div><div style="flex:1;text-align:center;font-size:0.65rem;color:#94a3b8;">Fri</div><div style="flex:1;text-align:center;font-size:0.65rem;color:#94a3b8;">Sat</div><div style="flex:1;text-align:center;font-size:0.65rem;color:#94a3b8;">Sun</div>
+          </div>
+        </div>
+        <div class="card card-p" style="border:none;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+            <h3 style="font-size:1rem;font-weight:800;">Coverage Map</h3>
+            <span class="badge badge-success">50+ Cities</span>
+          </div>
+          <div style="border-radius:0.75rem;overflow:hidden;height:150px;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d7296167!2d78.9629!3d22.5937!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="150" style="border:0;display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <p style="font-size:0.75rem;color:#64748b;margin-top:0.625rem;">Delhi, Mumbai, Bangalore, Hyderabad, Chennai, Pune, Kolkata + 43 more cities.</p>
+        </div>
+      </div>
+
+      <!-- Bookings Table -->
+      <div class="card" style="overflow:hidden;border:none;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+        <div style="padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+          <h3 style="font-size:1rem;font-weight:800;">Bookings — Live Queue</h3>
+          <div style="display:flex;gap:0.5rem;">
+            <select style="border:1px solid var(--border);border-radius:0.375rem;padding:0.375rem 0.75rem;font-size:0.8rem;outline:none;background:white;font-family:inherit;" onchange="showToast('Filter: '+this.value,'info')">
+              <option>All Status</option><option>In Transit</option><option>Delivered</option><option>Pending</option>
+            </select>
+            <button class="btn" style="font-size:0.8rem;background:#f1f5f9;padding:0.375rem 0.75rem;font-family:inherit;" onclick="showToast('Exporting to Excel...','info')">
+              <span class="material-symbols-outlined" style="font-size:0.9rem;">download</span> Export
+            </button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr style="background:#f8fafc;border-bottom:1px solid var(--border);">
+              <th style="padding:0.75rem 1.5rem;text-align:left;font-size:0.75rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.06em;">Booking ID</th>
+              <th style="padding:0.75rem 1rem;text-align:left;font-size:0.75rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.06em;">Customer</th>
+              <th style="padding:0.75rem 1rem;text-align:left;font-size:0.75rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.06em;">Route</th>
+              <th style="padding:0.75rem 1rem;text-align:left;font-size:0.75rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.06em;">Amount</th>
+              <th style="padding:0.75rem 1rem;text-align:left;font-size:0.75rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.06em;">Status</th>
+              <th style="padding:0.75rem 1rem;text-align:left;font-size:0.75rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.06em;">Action</th>
+            </tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border);transition:background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                <td style="padding:1rem 1.5rem;"><span class="mono" style="font-family:monospace;font-weight:700;color:var(--primary);">FT-8829-XQ</span></td>
+                <td style="padding:1rem;font-size:0.875rem;font-weight:600;">Ramesh Sharma</td>
+                <td style="padding:1rem;font-size:0.8rem;color:#64748b;">Delhi → Noida</td>
+                <td style="padding:1rem;font-weight:800;">₹4,800</td>
+                <td style="padding:1rem;"><span class="badge badge-warning">In Transit</span></td>
+                <td style="padding:1rem;"><button class="assign-btn btn" style="font-size:0.75rem;padding:0.375rem 0.75rem;background:#f1f5f9;font-family:inherit;">Assign Driver</button></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);transition:background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                <td style="padding:1rem 1.5rem;"><span class="mono" style="font-family:monospace;font-weight:700;color:var(--primary);">FT-7742-BJ</span></td>
+                <td style="padding:1rem;font-size:0.875rem;font-weight:600;">Priya Gupta</td>
+                <td style="padding:1rem;font-size:0.8rem;color:#64748b;">Delhi → Mumbai</td>
+                <td style="padding:1rem;font-weight:800;">₹14,500</td>
+                <td style="padding:1rem;"><span class="badge badge-success">Delivered</span></td>
+                <td style="padding:1rem;"><button class="btn" style="font-size:0.75rem;padding:0.375rem 0.75rem;background:#f1f5f9;font-family:inherit;" onclick="showToast('Invoice FT-7742-BJ downloaded!')">Invoice</button></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);transition:background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                <td style="padding:1rem 1.5rem;"><span class="mono" style="font-family:monospace;font-weight:700;color:var(--primary);">FT-5510-MN</span></td>
+                <td style="padding:1rem;font-size:0.875rem;font-weight:600;">Anita Singh</td>
+                <td style="padding:1rem;font-size:0.8rem;color:#64748b;">Gurgaon → Hyderabad</td>
+                <td style="padding:1rem;font-weight:800;">₹18,200</td>
+                <td style="padding:1rem;"><span class="badge" style="background:#fef3c7;color:#92400e;">Pending</span></td>
+                <td style="padding:1rem;"><button class="assign-btn btn" style="font-size:0.75rem;padding:0.375rem 0.75rem;background:var(--primary);color:white;font-family:inherit;">Assign Driver</button></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);transition:background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                <td style="padding:1rem 1.5rem;"><span class="mono" style="font-family:monospace;font-weight:700;color:var(--primary);">FT-4401-PQ</span></td>
+                <td style="padding:1rem;font-size:0.875rem;font-weight:600;">Vikram Patel</td>
+                <td style="padding:1rem;font-size:0.8rem;color:#64748b;">Faridabad → Chennai</td>
+                <td style="padding:1rem;font-weight:800;">₹31,500</td>
+                <td style="padding:1rem;"><span class="badge" style="background:#fef3c7;color:#92400e;">Pending</span></td>
+                <td style="padding:1rem;"><button class="assign-btn btn" style="font-size:0.75rem;padding:0.375rem 0.75rem;background:var(--primary);color:white;font-family:inherit;">Assign Driver</button></td>
+              </tr>
+              <tr style="transition:background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                <td style="padding:1rem 1.5rem;"><span class="mono" style="font-family:monospace;font-weight:700;color:var(--primary);">FT-6621-LK</span></td>
+                <td style="padding:1rem;font-size:0.875rem;font-weight:600;">Suresh Kumar</td>
+                <td style="padding:1rem;font-size:0.8rem;color:#64748b;">Noida → Bangalore</td>
+                <td style="padding:1rem;font-weight:800;">₹22,000</td>
+                <td style="padding:1rem;"><span class="badge badge-success">Delivered</span></td>
+                <td style="padding:1rem;"><button class="btn" style="font-size:0.75rem;padding:0.375rem 0.75rem;background:#f1f5f9;font-family:inherit;" onclick="showToast('Invoice FT-6621-LK downloaded!')">Invoice</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- AI Chat -->
+<div class="ai-chat-widget">
+  <div class="ai-chat-window" id="ai-chat-window">
+    <div class="ai-chat-header"><div style="display:flex;align-items:center;gap:0.75rem;"><div class="ai-chat-avatar"><span class="material-symbols-outlined" style="font-size:1rem;">smart_toy</span></div><div class="ai-chat-meta"><h5>FatShe AI</h5><p>Admin Assistant</p></div></div><button class="ai-chat-close"><span class="material-symbols-outlined">close</span></button></div>
+    <div class="ai-chat-messages"><div class="chat-bubble"><div class="bubble-content">Admin dashboard ready. Create bookings, assign drivers, or check revenue!</div><div class="bubble-time">Just now</div></div></div>
+    <div class="ai-chat-input"><input type="text" placeholder="Ask anything..." style="font-family:inherit;"/><button><span class="material-symbols-outlined" style="font-size:1rem;">send</span></button></div>
+  </div>
+  <button class="ai-chat-btn" id="ai-chat-btn"><span class="material-symbols-outlined">chat_bubble</span><div class="ai-chat-badge"></div></button>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+  // Set admin name in sidebar
+  const u = getUser();
+  if (u) {
+    const nameEl = document.getElementById('admin-name');
+    const avatarEl = document.getElementById('admin-avatar');
+    const welcomeEl = document.getElementById('admin-welcome');
+    if (nameEl) nameEl.textContent = u.name;
+    if (avatarEl) avatarEl.textContent = u.avatar;
+    if (welcomeEl) welcomeEl.textContent = 'Welcome, ' + u.name.split(' ')[0] + '!';
+  }
+</script>
+</body>
+</html>

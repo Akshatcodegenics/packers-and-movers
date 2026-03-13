@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | FatShe™ Packers & Movers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #0a66c2;
+      --primary-dark: #084fa1;
+      --admin-color: #7c3aed;
+      --admin-dark: #6d28d9;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    /* Animated background */
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    }
+    .bg-orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); opacity: 0.35;
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+    .bg-orb-1 { width:500px;height:500px;background:#0a66c2;top:-100px;left:-100px;animation-delay:0s; }
+    .bg-orb-2 { width:400px;height:400px;background:#7c3aed;bottom:-80px;right:-80px;animation-delay:3s; }
+    .bg-orb-3 { width:300px;height:300px;background:#0891b2;top:40%;left:40%;animation-delay:1.5s; }
+    @keyframes orbFloat {
+      0%,100%{transform:translate(0,0) scale(1)}
+      33%{transform:translate(30px,-20px) scale(1.05)}
+      66%{transform:translate(-20px,15px) scale(0.97)}
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      animation: particleDrift linear infinite;
+    }
+    @keyframes particleDrift {
+      from { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      to { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+    }
+
+    /* Grid lines */
+    .grid-overlay {
+      position: fixed; inset: 0; z-index: 0; opacity: 0.04;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Layout */
+    .login-layout {
+      position: relative; z-index: 10;
+      display: flex; width: 100%; min-height: 100vh;
+    }
+
+    /* Left branding panel */
+    .brand-panel {
+      flex: 1; display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 3rem; text-align: center;
+      position: relative;
+    }
+    .brand-logo {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2.5rem;
+      animation: fadeSlideUp 0.8s ease both;
+    }
+    .brand-logo-icon {
+      width: 3.5rem; height: 3.5rem;
+      background: linear-gradient(135deg, #0a66c2, #0891b2);
+      border-radius: 1rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 32px rgba(10,102,194,0.4);
+    }
+    .brand-logo-text { color: white; font-size: 2rem; font-weight: 900; letter-spacing: -0.03em; }
+    .brand-tagline {
+      color: rgba(255,255,255,0.9);
+      font-size: 2.25rem; font-weight: 800;
+      line-height: 1.2; margin-bottom: 1.25rem;
+      animation: fadeSlideUp 0.8s 0.1s ease both;
+    }
+    .brand-tagline span { color: #60a5fa; }
+    .brand-sub {
+      color: rgba(255,255,255,0.5); font-size: 1rem; line-height: 1.7;
+      max-width: 28rem;
+      animation: fadeSlideUp 0.8s 0.2s ease both;
+    }
+
+    /* Floating feature cards */
+    .feature-cards {
+      display: flex; flex-direction: column; gap: 1rem;
+      margin-top: 3rem; width: 100%; max-width: 380px;
+    }
+    .feature-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 0.875rem; padding: 1rem 1.25rem;
+      display: flex; align-items: center; gap: 1rem;
+      backdrop-filter: blur(12px);
+      animation: fadeSlideUp 0.8s ease both;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .feature-card:hover { transform: translateX(8px); background: rgba(255,255,255,0.1); }
+    .feature-card:nth-child(1) { animation-delay: 0.3s; }
+    .feature-card:nth-child(2) { animation-delay: 0.4s; }
+    .feature-card:nth-child(3) { animation-delay: 0.5s; }
+    .feature-icon {
+      width: 2.5rem; height: 2.5rem; border-radius: 0.625rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .feature-icon .material-symbols-outlined { font-size: 1.2rem; }
+    .feature-card-text { color: rgba(255,255,255,0.85); font-size: 0.875rem; font-weight: 600; }
+    .feature-card-sub { color: rgba(255,255,255,0.45); font-size: 0.75rem; margin-top: 0.125rem; }
+
+    /* Right login card */
+    .login-panel {
+      width: 480px; display: flex; align-items: center; justify-content: center;
+      padding: 2rem; background: rgba(255,255,255,0.03);
+      border-left: 1px solid rgba(255,255,255,0.07);
+      backdrop-filter: blur(20px);
+    }
+    .login-card {
+      width: 100%; background: white; border-radius: 1.5rem;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+      overflow: hidden;
+      animation: scaleIn 0.5s 0.2s ease both;
+    }
+    @keyframes scaleIn { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+
+    /* Role tabs */
+    .role-tabs {
+      display: flex; border-bottom: 1px solid #f1f5f9;
+    }
+    .role-tab {
+      flex: 1; padding: 1.25rem; text-align: center;
+      font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      border: none; background: none; font-family: inherit;
+      color: #94a3b8; transition: all 0.25s;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      border-bottom: 3px solid transparent; margin-bottom: -1px;
+      position: relative;
+    }
+    .role-tab.active[data-role="customer"] {
+      color: var(--primary); border-bottom-color: var(--primary);
+      background: #f0f7ff;
+    }
+    .role-tab.active[data-role="admin"] {
+      color: var(--admin-color); border-bottom-color: var(--admin-color);
+      background: #f5f3ff;
+    }
+    .role-tab .material-symbols-outlined { font-size: 1.1rem; }
+
+    /* Login form */
+    .login-form-wrap { padding: 2rem; }
+    .login-title { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-bottom: 0.375rem; }
+    .login-sub { font-size: 0.875rem; color: #64748b; margin-bottom: 1.75rem; }
+
+    .field { margin-bottom: 1.125rem; }
+    .field label { display: block; font-size: 0.8125rem; font-weight: 600; color: #374151; margin-bottom: 0.4rem; }
+    .field-wrap { position: relative; }
+    .field-icon {
+      position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%);
+      color: #94a3b8;
+    }
+    .field-icon .material-symbols-outlined { font-size: 1.1rem; }
+    .field input {
+      width: 100%; padding: 0.75rem 0.875rem 0.75rem 2.75rem;
+      border: 1.5px solid #e2e8f0; border-radius: 0.625rem;
+      font-size: 0.9rem; font-family: inherit; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      color: #0f172a;
+    }
+    .field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(10,102,194,0.12); }
+    .admin-mode .field input:focus { border-color: var(--admin-color); box-shadow: 0 0 0 3px rgba(124,58,237,0.12); }
+    .field-pw-toggle {
+      position: absolute; right: 0.875rem; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; color: #94a3b8; padding: 0;
+    }
+    .field-pw-toggle:hover { color: #334155; }
+
+    .login-btn {
+      width: 100%; padding: 0.875rem; border: none; border-radius: 0.625rem;
+      font-family: inherit; font-size: 1rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      transition: all 0.2s; margin-top: 0.5rem;
+      background: var(--primary); color: white;
+    }
+    .login-btn:hover { background: var(--primary-dark); box-shadow: 0 6px 20px rgba(10,102,194,0.3); transform: translateY(-1px); }
+    .login-btn:active { transform: translateY(0); }
+    .admin-mode .login-btn { background: var(--admin-color); }
+    .admin-mode .login-btn:hover { background: var(--admin-dark); box-shadow: 0 6px 20px rgba(124,58,237,0.3); }
+
+    .login-error {
+      background: #fef2f2; border: 1px solid #fecaca; color: #dc2626;
+      padding: 0.75rem 1rem; border-radius: 0.5rem; font-size: 0.875rem;
+      font-weight: 500; display: none; margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .login-error.visible { display: flex; animation: shake 0.4s ease; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+
+    .demo-hint {
+      background: #f8fafc; border: 1px dashed #cbd5e1;
+      border-radius: 0.625rem; padding: 0.875rem 1rem;
+      margin-top: 1.25rem; font-size: 0.8rem; color: #64748b; line-height: 1.6;
+    }
+    .demo-hint strong { color: #334155; }
+    .demo-fill-btn {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: none; border: 1px solid #cbd5e1; border-radius: 0.375rem;
+      padding: 0.25rem 0.625rem; font-size: 0.75rem; font-weight: 600;
+      color: #475569; cursor: pointer; margin-top: 0.5rem; font-family: inherit;
+      transition: all 0.2s;
+    }
+    .demo-fill-btn:hover { background: white; border-color: var(--primary); color: var(--primary); }
+
+    .login-back {
+      display: flex; align-items: center; justify-content: center; gap: 0.375rem;
+      margin-top: 1.25rem; font-size: 0.8125rem; color: #94a3b8;
+    }
+    .login-back a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .login-back a:hover { text-decoration: underline; }
+
+    @keyframes fadeSlideUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    /* Loading spinner on btn */
+    @keyframes btnSpin { to{transform:rotate(360deg)} }
+    .spin { animation: btnSpin 0.8s linear infinite; }
+
+    /* Animated truck on brand panel */
+    .truck-anim {
+      margin-top: 2.5rem;
+      animation: fadeSlideUp 0.8s 0.6s ease both;
+    }
+    .truck-road {
+      width: 340px; height: 100px; position: relative;
+      display: flex; align-items: center;
+    }
+    .road-line {
+      position: absolute; bottom: 18px; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    }
+    .road-dash {
+      position: absolute; bottom: 26px; left: 0; right: 0; height: 3px;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.2) 0, rgba(255,255,255,0.2) 20px, transparent 20px, transparent 40px);
+      animation: roadScroll 0.6s linear infinite;
+    }
+    @keyframes roadScroll { from{transform:translateX(0)} to{transform:translateX(-40px)} }
+    .anim-truck {
+      position: absolute; left: 0;
+      animation: truckDrive 3s ease-in-out infinite alternate;
+      font-size: 3rem; color: rgba(255,255,255,0.9);
+      filter: drop-shadow(0 4px 12px rgba(10,102,194,0.6));
+    }
+    @keyframes truckDrive {
+      from{left:10%} to{left:60%}
+    }
+
+    /* Responsive */
+    @media(max-width: 900px) {
+      .brand-panel { display: none; }
+      .login-panel { width: 100%; border-left: none; }
+    }
+  </style>
+</head>
+<body>
+<!-- Background -->
+<div class="bg-canvas">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+</div>
+<div class="grid-overlay"></div>
+
+<!-- Floating particles (JS generated) -->
+<div id="particles"></div>
+
+<div class="login-layout">
+
+  <!-- Brand Panel -->
+  <div class="brand-panel">
+    <div class="brand-logo">
+      <div class="brand-logo-icon">
+        <span class="material-symbols-outlined" style="color:white;font-size:1.75rem;">local_shipping</span>
+      </div>
+      <span class="brand-logo-text">FatShe™</span>
+    </div>
+    <h2 class="brand-tagline">Move Smarter.<br/><span>Move Safer.</span></h2>
+    <p class="brand-sub">Delhi NCR's most trusted packers & movers. We handle every detail of your relocation — from first box to final destination.</p>
+
+    <!-- Animated truck -->
+    <div class="truck-anim">
+      <div class="truck-road">
+        <div class="road-line"></div>
+        <div class="road-dash"></div>
+        <span class="material-symbols-outlined anim-truck" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">local_shipping</span>
+      </div>
+    </div>
+
+    <div class="feature-cards">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(10,102,194,0.2);">
+          <span class="material-symbols-outlined" style="color:#60a5fa;">verified_user</span>
+        </div>
+        <div>
+          <div class="feature-card-text">100% Safe & Insured</div>
+          <div class="feature-card-sub">Full transit insurance on all shipments</div>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(16,185,129,0.2);">
+          <span class="material-symbols-outlined" style="color:#34d399;">gps_fixed</span>
+        </div>
+        <div>
+          <div class="feature-card-text">Real-Time GPS Tracking</div>
+          <div class="feature-card-sub">Know exactly where your belongings are</div>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(245,158,11,0.2);">
+          <span class="material-symbols-outlined" style="color:#fbbf24;">currency_rupee</span>
+        </div>
+        <div>
+          <div class="feature-card-text">Transparent Pricing</div>
+          <div class="feature-card-sub">No hidden charges — ever</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Panel -->
+  <div class="login-panel">
+    <div class="login-card" id="login-card">
+
+      <!-- Role tabs -->
+      <div class="role-tabs">
+        <button class="role-tab active" data-role="customer" onclick="switchRole('customer')">
+          <span class="material-symbols-outlined">person</span> Customer Login
+        </button>
+        <button class="role-tab" data-role="admin" onclick="switchRole('admin')">
+          <span class="material-symbols-outlined">admin_panel_settings</span> Admin Login
+        </button>
+      </div>
+
+      <!-- Form wrapper -->
+      <div class="login-form-wrap" id="form-wrap">
+        <div id="role-title">
+          <h2 class="login-title">Welcome Back!</h2>
+          <p class="login-sub">Sign in to track your shipments and manage bookings.</p>
+        </div>
+
+        <!-- Error -->
+        <div class="login-error" id="login-error">
+          <span class="material-symbols-outlined" style="font-size:1rem;flex-shrink:0;">error</span>
+          <span id="error-text">Invalid email or password. Please try again.</span>
+        </div>
+
+        <!-- Fields -->
+        <div class="field">
+          <label for="email">Email Address</label>
+          <div class="field-wrap">
+            <div class="field-icon"><span class="material-symbols-outlined">mail</span></div>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="field-wrap">
+            <div class="field-icon"><span class="material-symbols-outlined">lock</span></div>
+            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" />
+            <button class="field-pw-toggle" type="button" onclick="togglePw()">
+              <span class="material-symbols-outlined" id="pw-eye" style="font-size:1.1rem;">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="login-btn" id="login-btn" onclick="doLogin()">
+          <span class="material-symbols-outlined">login</span>
+          <span id="btn-text">Sign In</span>
+        </button>
+
+        <!-- Demo hint -->
+        <div class="demo-hint" id="demo-hint">
+          <strong>Demo Credentials</strong><br/>
+          Email: <code>customer@fatshe.com</code><br/>
+          Password: <code>customer123</code><br/>
+          <button class="demo-fill-btn" onclick="fillDemo()">
+            <span class="material-symbols-outlined" style="font-size:0.85rem;">bolt</span>
+            Auto-fill & Login
+          </button>
+        </div>
+
+        <div class="login-back">
+          <span>Not a customer?</span>
+          <a href="../index.html">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/auth.js"></script>
+<script>
+  let currentRole = 'customer';
+
+  // Redirect if already logged in
+  (function() {
+    const u = getUser();
+    if (u) {
+      window.location.href = u.role === 'admin' ? '../pages/admin.html' : '../pages/dashboard.html';
+    }
+  })();
+
+  // Generate particles
+  (function() {
+    const cont = document.getElementById('particles');
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 60 + 10;
+      p.style.cssText = `
+        width:${size}px;height:${size}px;
+        left:${Math.random()*100}%;
+        animation-duration:${Math.random()*15+10}s;
+        animation-delay:${Math.random()*10}s;
+      `;
+      cont.appendChild(p);
+    }
+  })();
+
+  function switchRole(role) {
+    currentRole = role;
+    document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+    document.querySelector(`[data-role="${role}"]`).classList.add('active');
+    const card = document.getElementById('login-card');
+    const formWrap = document.getElementById('form-wrap');
+
+    if (role === 'admin') {
+      card.classList.add('admin-mode');
+      document.getElementById('role-title').innerHTML = `
+        <h2 class="login-title">Admin Portal</h2>
+        <p class="login-sub">Secure access for fleet managers and administrators.</p>`;
+      document.getElementById('demo-hint').innerHTML = `
+        <strong>Admin Demo Credentials</strong><br/>
+        Email: <code>admin@fatshe.com</code><br/>
+        Password: <code>admin123</code><br/>
+        <button class="demo-fill-btn" onclick="fillDemo()">
+          <span class="material-symbols-outlined" style="font-size:0.85rem;">bolt</span>
+          Auto-fill & Login
+        </button>`;
+    } else {
+      card.classList.remove('admin-mode');
+      document.getElementById('role-title').innerHTML = `
+        <h2 class="login-title">Welcome Back!</h2>
+        <p class="login-sub">Sign in to track your shipments and manage bookings.</p>`;
+      document.getElementById('demo-hint').innerHTML = `
+        <strong>Demo Credentials</strong><br/>
+        Email: <code>customer@fatshe.com</code><br/>
+        Password: <code>customer123</code><br/>
+        <button class="demo-fill-btn" onclick="fillDemo()">
+          <span class="material-symbols-outlined" style="font-size:0.85rem;">bolt</span>
+          Auto-fill & Login
+        </button>`;
+    }
+    hideError();
+    document.getElementById('email').value = '';
+    document.getElementById('password').value = '';
+  }
+
+  function fillDemo() {
+    const creds = currentRole === 'admin'
+      ? { email: 'admin@fatshe.com', password: 'admin123' }
+      : { email: 'customer@fatshe.com', password: 'customer123' };
+    document.getElementById('email').value = creds.email;
+    document.getElementById('password').value = creds.password;
+    setTimeout(doLogin, 300);
+  }
+
+  function doLogin() {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const btn = document.getElementById('login-btn');
+    const btnText = document.getElementById('btn-text');
+
+    if (!email || !password) { showError('Please enter your email and password.'); return; }
+
+    // Loading state
+    btn.disabled = true;
+    btnText.textContent = 'Signing in...';
+    btn.querySelector('.material-symbols-outlined').classList.add('spin');
+
+    setTimeout(() => {
+      const user = login(email, password);
+      btn.disabled = false;
+      btnText.textContent = 'Sign In';
+      btn.querySelector('.material-symbols-outlined').classList.remove('spin');
+
+      if (!user) {
+        showError('Invalid email or password. Please try again.');
+        return;
+      }
+      if (currentRole === 'admin' && user.role !== 'admin') {
+        showError('This account does not have admin privileges.');
+        clearUser(); return;
+      }
+      if (currentRole === 'customer' && user.role !== 'customer') {
+        showError('Please use the Admin Login tab for admin accounts.');
+        clearUser(); return;
+      }
+
+      // Success animation
+      btn.style.background = '#16a34a';
+      btnText.textContent = 'Success! Redirecting...';
+      btn.querySelector('.material-symbols-outlined').textContent = 'check_circle';
+
+      const params = new URLSearchParams(window.location.search);
+      const redirect = params.get('redirect');
+      setTimeout(() => {
+        if (redirect) window.location.href = redirect;
+        else window.location.href = user.role === 'admin' ? '../pages/admin.html' : '../pages/dashboard.html';
+      }, 700);
+    }, 900);
+  }
+
+  function showError(msg) {
+    const err = document.getElementById('login-error');
+    document.getElementById('error-text').textContent = msg;
+    err.classList.add('visible');
+  }
+  function hideError() {
+    document.getElementById('login-error').classList.remove('visible');
+  }
+
+  function togglePw() {
+    const pw = document.getElementById('password');
+    const eye = document.getElementById('pw-eye');
+    if (pw.type === 'password') { pw.type = 'text'; eye.textContent = 'visibility_off'; }
+    else { pw.type = 'password'; eye.textContent = 'visibility'; }
+  }
+
+  // Enter key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin();
+  });
+</script>
+</body>
+</html>

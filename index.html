@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FatShe™ | Smart Packers & Movers – Delhi NCR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    /* Phone banner */
+    .phone-banner{background:linear-gradient(90deg,#6a0dad,#8b1fcf);color:white;padding:0.5rem 2rem;display:flex;align-items:center;justify-content:center;gap:2rem;font-size:0.9rem;font-weight:600;flex-wrap:wrap;}
+    .phone-banner a{color:white;display:flex;align-items:center;gap:0.5rem;transition:opacity 0.2s;}
+    .phone-banner a:hover{opacity:0.85;}
+    .phone-icon{width:2rem;height:2rem;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+    /* Stars filled */
+    .stars .material-symbols-outlined{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;color:#f59e0b;}
+    /* Ad banner */
+    .ad-banner{background:linear-gradient(90deg,#1565c0,#0a66c2);color:white;padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-radius:1rem;}
+    .ad-banner h3{font-size:1.25rem;font-weight:800;}
+    .ad-cta{border:2px solid white;padding:0.625rem 1.5rem;border-radius:0.5rem;font-weight:700;font-size:0.9rem;color:white;text-decoration:none;transition:background 0.2s;}
+    .ad-cta:hover{background:rgba(255,255,255,0.15);}
+    /* Feature icon */
+    .feature-icon-wrap{width:4rem;height:4rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;transition:transform 0.3s,box-shadow 0.3s;}
+    .card:hover .feature-icon-wrap{transform:scale(1.1) rotate(-3deg);box-shadow:0 8px 24px rgba(10,102,194,0.2);}
+    /* Floating animation */
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    @keyframes floatRight{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-8px) rotate(-2deg)}}
+    /* Hero badge */
+    .hero-badge{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:9999px;padding:0.375rem 1rem;display:inline-flex;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.9);font-size:0.8125rem;font-weight:600;margin-bottom:1.5rem;backdrop-filter:blur(8px);}
+    .hero-badge-dot{width:0.5rem;height:0.5rem;background:#22c55e;border-radius:50%;animation:pulse-dot 2s infinite;}
+    @keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.5)}50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+    /* Floating cards in hero */
+    .hero-float-card{position:absolute;background:white;border-radius:0.875rem;padding:0.875rem 1.125rem;box-shadow:0 12px 40px rgba(0,0,0,0.2);display:flex;align-items:center;gap:0.75rem;font-size:0.8125rem;font-weight:700;white-space:nowrap;}
+    /* Process step connectors */
+    .process-connector{position:absolute;top:2.5rem;left:calc(50% + 2.5rem);right:calc(-50% + 2.5rem);height:2px;background:linear-gradient(90deg,var(--primary),#0891b2);opacity:0.3;}
+    /* Gradient text */
+    .grad-text{background:linear-gradient(135deg,#0a66c2,#0891b2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    /* Service card hover */
+    .service-card{transition:all 0.25s;cursor:pointer;}
+    .service-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(10,102,194,0.12)!important;}
+    /* Cities strip */
+    .cities-strip{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;justify-content:center;padding:1.5rem;background:white;border-radius:1rem;box-shadow:0 4px 20px rgba(0,0,0,0.06);}
+    .city-chip{display:flex;align-items:center;gap:0.5rem;font-size:0.875rem;font-weight:600;color:#334155;}
+    .city-dot{width:0.5rem;height:0.5rem;background:var(--primary);border-radius:50%;}
+    /* Testimonial quote */
+    .testimonial-quote{font-size:3rem;line-height:1;color:#bfdbfe;font-family:Georgia,serif;margin-bottom:0.5rem;}
+    /* Why us section */
+    .why-item{display:flex;gap:1rem;align-items:flex-start;padding:1.25rem;border-radius:0.875rem;transition:background 0.2s;}
+    .why-item:hover{background:#f8fafc;}
+    .why-icon{width:3rem;height:3rem;border-radius:0.75rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  </style>
+</head>
+<body>
+
+<!-- Phone Banner -->
+<div class="phone-banner">
+  <a href="tel:8097631623"><div class="phone-icon"><span class="material-symbols-outlined" style="font-size:1rem;">call</span></div>Airtel: 8097631623</a>
+  <a href="tel:8121951331"><div class="phone-icon"><span class="material-symbols-outlined" style="font-size:1rem;">call</span></div>Jio: 8121951331</a>
+</div>
+
+<!-- Navigation -->
+<header class="nav" id="main-nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-brand-icon"><span class="material-symbols-outlined">local_shipping</span></div>
+    FatShe™
+  </a>
+  <nav class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="pages/services.html">Services</a>
+    <a href="#how-it-works">How it Works</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <!-- Auth slot -->
+    <div class="nav-auth-slot"></div>
+    <button id="mobile-menu-btn" style="background:none;border:none;cursor:pointer;padding:0.25rem;">
+      <span class="material-symbols-outlined" style="font-size:1.5rem;">menu</span>
+    </button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home" style="min-height:680px;position:relative;overflow:visible;">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80')"></div>
+  <div class="hero-overlay"></div>
+
+  <!-- Floating cards -->
+  <div class="hero-float-card" style="left:3%;top:22%;animation:float 4s ease-in-out infinite;z-index:15;">
+    <div style="width:2rem;height:2rem;background:#dcfce7;border-radius:0.5rem;display:flex;align-items:center;justify-content:center;">
+      <span class="material-symbols-outlined" style="color:#16a34a;font-size:1rem;">verified</span>
+    </div>
+    <div><div style="font-size:0.8rem;font-weight:800;color:#0f172a;">Safe Delivery</div><div style="font-size:0.7rem;color:#64748b;font-weight:500;">100% Insured</div></div>
+  </div>
+  <div class="hero-float-card" style="right:3%;top:30%;animation:floatRight 5s ease-in-out infinite;z-index:15;">
+    <div style="width:2rem;height:2rem;background:#dbeafe;border-radius:0.5rem;display:flex;align-items:center;justify-content:center;">
+      <span class="material-symbols-outlined" style="color:#1d4ed8;font-size:1rem;">gps_fixed</span>
+    </div>
+    <div><div style="font-size:0.8rem;font-weight:800;color:#0f172a;">Live Tracking</div><div style="font-size:0.7rem;color:#64748b;font-weight:500;">Real-time GPS</div></div>
+  </div>
+  <div class="hero-float-card" style="left:3%;bottom:30%;animation:float 6s ease-in-out infinite 1s;z-index:15;">
+    <div style="width:2rem;height:2rem;background:#fef9c3;border-radius:0.5rem;display:flex;align-items:center;justify-content:center;">
+      <span class="material-symbols-outlined" style="color:#ca8a04;font-size:1rem;">currency_rupee</span>
+    </div>
+    <div><div style="font-size:0.8rem;font-weight:800;color:#0f172a;">From ₹3,500</div><div style="font-size:0.7rem;color:#64748b;font-weight:500;">No hidden charges</div></div>
+  </div>
+
+  <div class="hero-content" style="position:relative;z-index:10;max-width:56rem;padding:5rem 2rem;margin:0 auto;text-align:center;">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Trusted by 10,000+ Families Across India
+    </div>
+    <h1 style="font-size:clamp(2.5rem,6vw,4.75rem);font-weight:900;color:white;letter-spacing:-0.03em;margin-bottom:1.25rem;line-height:1.1;">
+      Delhi's Most Trusted<br/><span style="color:#60a5fa;">Packers & Movers</span>
+    </h1>
+    <p style="font-size:1.125rem;color:#cbd5e1;margin-bottom:2.5rem;max-width:38rem;margin-left:auto;margin-right:auto;line-height:1.7;">
+      Smart, safe and stress-free relocation across India. From Delhi NCR to any city — we handle every single detail.
+    </p>
+    <div class="hero-actions">
+      <a href="#quote" class="btn btn-primary btn-lg" style="font-family:'Plus Jakarta Sans',sans-serif;">
+        <span class="material-symbols-outlined">bolt</span> Get Free Quote
+      </a>
+      <button class="btn btn-ghost btn-lg" data-action="watch-video" style="font-family:'Plus Jakarta Sans',sans-serif;">
+        <span class="material-symbols-outlined">play_circle</span> Watch Video
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Quote Form -->
+<section style="position:relative;z-index:20;margin-top:-4rem;padding:0 2rem;" id="quote">
+  <div class="container">
+    <div class="card card-p" style="box-shadow:0 24px 64px rgba(0,0,0,0.12);border:none;border-radius:1.25rem;">
+      <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.5rem;font-family:'Plus Jakarta Sans',sans-serif;">
+        <span class="material-symbols-outlined" style="color:var(--primary)">speed</span>
+        Instant Moving Quote — Completely Free!
+      </h3>
+      <form id="quote-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.25rem;align-items:end;">
+        <div>
+          <label style="display:block;font-size:0.8125rem;font-weight:600;margin-bottom:0.4rem;color:#374151;">Pickup Location</label>
+          <div style="position:relative;">
+            <span class="material-symbols-outlined" style="position:absolute;left:0.625rem;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:1rem;">location_on</span>
+            <input type="text" placeholder="City or area" style="width:100%;padding:0.5rem 0.75rem 0.5rem 2.25rem;border:1.5px solid #e2e8f0;border-radius:0.5rem;font-size:0.875rem;outline:none;font-family:inherit;" onfocus="this.style.borderColor='#0a66c2'" onblur="this.style.borderColor='#e2e8f0'" />
+          </div>
+        </div>
+        <div>
+          <label style="display:block;font-size:0.8125rem;font-weight:600;margin-bottom:0.4rem;color:#374151;">Destination</label>
+          <div style="position:relative;">
+            <span class="material-symbols-outlined" style="position:absolute;left:0.625rem;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:1rem;">local_shipping</span>
+            <input type="text" placeholder="City or area" style="width:100%;padding:0.5rem 0.75rem 0.5rem 2.25rem;border:1.5px solid #e2e8f0;border-radius:0.5rem;font-size:0.875rem;outline:none;font-family:inherit;" onfocus="this.style.borderColor='#0a66c2'" onblur="this.style.borderColor='#e2e8f0'" />
+          </div>
+        </div>
+        <div>
+          <label style="display:block;font-size:0.8125rem;font-weight:600;margin-bottom:0.4rem;color:#374151;">House Size</label>
+          <div style="position:relative;">
+            <span class="material-symbols-outlined" style="position:absolute;left:0.625rem;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:1rem;">home</span>
+            <select style="width:100%;padding:0.5rem 0.75rem 0.5rem 2.25rem;border:1.5px solid #e2e8f0;border-radius:0.5rem;font-size:0.875rem;outline:none;background:white;appearance:none;font-family:inherit;" onfocus="this.style.borderColor='#0a66c2'" onblur="this.style.borderColor='#e2e8f0'">
+              <option>1 BHK / Studio</option><option>2 BHK</option><option>3 BHK+</option><option>Office Space</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label style="display:block;font-size:0.8125rem;font-weight:600;margin-bottom:0.4rem;color:#374151;">Moving Date</label>
+          <div style="position:relative;">
+            <span class="material-symbols-outlined" style="position:absolute;left:0.625rem;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:1rem;">calendar_month</span>
+            <input type="date" style="width:100%;padding:0.5rem 0.75rem 0.5rem 2.25rem;border:1.5px solid #e2e8f0;border-radius:0.5rem;font-size:0.875rem;outline:none;font-family:inherit;" onfocus="this.style.borderColor='#0a66c2'" onblur="this.style.borderColor='#e2e8f0'" />
+          </div>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary" style="width:100%;height:2.5rem;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;">
+            Get Price Estimate <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="section container" style="padding-top:4rem;padding-bottom:4rem;" id="stats">
+  <div class="grid-4">
+    <div style="text-align:center;"><div class="stat-number">10k+</div><div class="stat-label">Moves Completed</div></div>
+    <div style="text-align:center;"><div class="stat-number">98%</div><div class="stat-label">Satisfied Customers</div></div>
+    <div style="text-align:center;"><div class="stat-number">50+</div><div class="stat-label">Cities Covered</div></div>
+    <div style="text-align:center;"><div class="stat-number">24/7</div><div class="stat-label">Support Available</div></div>
+  </div>
+</section>
+
+<!-- Cities We Serve -->
+<section style="padding:0 2rem 3rem;" id="cities">
+  <div class="container">
+    <div class="cities-strip">
+      <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#94a3b8;">We Serve</div>
+      <div class="city-chip"><div class="city-dot"></div>Delhi NCR</div>
+      <div class="city-chip"><div class="city-dot"></div>Mumbai</div>
+      <div class="city-chip"><div class="city-dot"></div>Bangalore</div>
+      <div class="city-chip"><div class="city-dot"></div>Hyderabad</div>
+      <div class="city-chip"><div class="city-dot"></div>Chennai</div>
+      <div class="city-chip"><div class="city-dot"></div>Pune</div>
+      <div class="city-chip"><div class="city-dot"></div>Kolkata</div>
+      <div style="font-size:0.875rem;font-weight:700;color:var(--primary);">+ 43 More</div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section section-alt" id="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Our Expertise</div>
+      <h2>Comprehensive Relocation Services</h2>
+      <p style="color:#64748b;margin-top:0.75rem;max-width:36rem;margin-left:auto;margin-right:auto;font-size:1rem;">From a studio apartment to a full corporate campus — we have the expertise and fleet to move anything, anywhere in India.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card card-p service-card" style="border:none;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+        <div class="feature-icon-wrap" style="background:linear-gradient(135deg,#e8f1fb,#dbeafe);"><span class="material-symbols-outlined" style="color:#0a66c2;font-size:1.75rem;">home_work</span></div>
+        <h4 style="font-size:1.125rem;margin-bottom:0.75rem;font-weight:800;">Household Shifting</h4>
+        <p style="color:#64748b;font-size:0.9rem;line-height:1.6;margin-bottom:1.25rem;">Expert packing and safe transit for all your home belongings — from glassware to heavy furniture.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid #f1f5f9;">
+          <span style="font-size:0.875rem;font-weight:700;color:#0f172a;">From <span style="color:var(--primary);">₹3,500</span></span>
+          <a href="pages/services.html#household" style="color:var(--primary);font-weight:700;font-size:0.875rem;display:flex;align-items:center;gap:0.25rem;">Book Now <span class="material-symbols-outlined" style="font-size:0.9rem;">arrow_forward</span></a>
+        </div>
+      </div>
+      <div class="card card-p service-card" style="border:none;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+        <div class="feature-icon-wrap" style="background:linear-gradient(135deg,#f3e8ff,#ede9fe);"><span class="material-symbols-outlined" style="color:#7c3aed;font-size:1.75rem;">corporate_fare</span></div>
+        <h4 style="font-size:1.125rem;margin-bottom:0.75rem;font-weight:800;">Office Relocation</h4>
+        <p style="color:#64748b;font-size:0.9rem;line-height:1.6;margin-bottom:1.25rem;">Minimize downtime with our efficient IT setup moving and corporate office transition services.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid #f1f5f9;">
+          <span style="font-size:0.875rem;font-weight:700;color:#0f172a;">From <span style="color:var(--primary);">₹20,000</span></span>
+          <a href="pages/services.html#office" style="color:var(--primary);font-weight:700;font-size:0.875rem;display:flex;align-items:center;gap:0.25rem;">Book Now <span class="material-symbols-outlined" style="font-size:0.9rem;">arrow_forward</span></a>
+        </div>
+      </div>
+      <div class="card card-p service-card" style="border:none;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+        <div class="feature-icon-wrap" style="background:linear-gradient(135deg,#fef9c3,#fef3c7);"><span class="material-symbols-outlined" style="color:#d97706;font-size:1.75rem;">directions_car</span></div>
+        <h4 style="font-size:1.125rem;margin-bottom:0.75rem;font-weight:800;">Vehicle Transport</h4>
+        <p style="color:#64748b;font-size:0.9rem;line-height:1.6;margin-bottom:1.25rem;">Dedicated carriers for cars and bikes — zero-scratch delivery guarantee to your new destination.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid #f1f5f9;">
+          <span style="font-size:0.875rem;font-weight:700;color:#0f172a;">From <span style="color:var(--primary);">₹5,000</span></span>
+          <a href="pages/services.html#vehicle" style="color:var(--primary);font-weight:700;font-size:0.875rem;display:flex;align-items:center;gap:0.25rem;">Book Now <span class="material-symbols-outlined" style="font-size:0.9rem;">arrow_forward</span></a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="pages/services.html" class="btn btn-primary btn-lg" style="font-family:'Plus Jakarta Sans',sans-serif;">
+        View All Services <span class="material-symbols-outlined">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- How it Works -->
+<section class="section" id="how-it-works" style="background:white;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">The Process</div>
+      <h2>How FatShe™ Works</h2>
+    </div>
+    <div class="grid-4" style="position:relative;">
+      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;">
+        <div class="process-connector" style="display:none;"></div>
+        <div style="width:5rem;height:5rem;background:linear-gradient(135deg,#e8f1fb,#dbeafe);border-radius:50%;box-shadow:0 8px 24px rgba(10,102,194,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;position:relative;">
+          <span class="material-symbols-outlined" style="color:var(--primary);font-size:1.75rem;">edit_note</span>
+          <div style="position:absolute;top:-6px;right:-6px;width:1.5rem;height:1.5rem;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.7rem;font-weight:800;">1</div>
+        </div>
+        <h5 style="font-weight:800;margin-bottom:0.5rem;">Get a Quote</h5>
+        <p style="font-size:0.875rem;color:#64748b;line-height:1.6;">Fill the form and get an instant AI-powered price estimate.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;">
+        <div style="width:5rem;height:5rem;background:linear-gradient(135deg,#f3e8ff,#ede9fe);border-radius:50%;box-shadow:0 8px 24px rgba(124,58,237,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;position:relative;">
+          <span class="material-symbols-outlined" style="color:#7c3aed;font-size:1.75rem;">event_available</span>
+          <div style="position:absolute;top:-6px;right:-6px;width:1.5rem;height:1.5rem;background:#7c3aed;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.7rem;font-weight:800;">2</div>
+        </div>
+        <h5 style="font-weight:800;margin-bottom:0.5rem;">Book Your Slot</h5>
+        <p style="font-size:0.875rem;color:#64748b;line-height:1.6;">Schedule a site survey or book your moving date online.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;">
+        <div style="width:5rem;height:5rem;background:linear-gradient(135deg,#fef9c3,#fef3c7);border-radius:50%;box-shadow:0 8px 24px rgba(217,119,6,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;position:relative;">
+          <span class="material-symbols-outlined" style="color:#d97706;font-size:1.75rem;">inventory_2</span>
+          <div style="position:absolute;top:-6px;right:-6px;width:1.5rem;height:1.5rem;background:#d97706;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.7rem;font-weight:800;">3</div>
+        </div>
+        <h5 style="font-weight:800;margin-bottom:0.5rem;">Pack & Load</h5>
+        <p style="font-size:0.875rem;color:#64748b;line-height:1.6;">Our professional team arrives with premium packing materials.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;">
+        <div style="width:5rem;height:5rem;background:linear-gradient(135deg,#dcfce7,#bbf7d0);border-radius:50%;box-shadow:0 8px 24px rgba(22,163,74,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;position:relative;">
+          <span class="material-symbols-outlined" style="color:#16a34a;font-size:1.75rem;">task_alt</span>
+          <div style="position:absolute;top:-6px;right:-6px;width:1.5rem;height:1.5rem;background:#16a34a;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.7rem;font-weight:800;">4</div>
+        </div>
+        <h5 style="font-weight:800;margin-bottom:0.5rem;">Safe Delivery!</h5>
+        <p style="font-size:0.875rem;color:#64748b;line-height:1.6;">Safe unloading and help settling into your new home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="section section-alt" id="why-us">
+  <div class="container">
+    <div style="display:flex;gap:4rem;align-items:center;flex-wrap:wrap;">
+      <div style="flex:1;min-width:280px;">
+        <div class="section-tag">Why FatShe™</div>
+        <h2 style="font-size:2.25rem;font-weight:900;margin:0.75rem 0 1rem;line-height:1.15;">The Smarter Way<br/><span class="grad-text">to Relocate</span></h2>
+        <p style="color:#64748b;line-height:1.7;margin-bottom:1.5rem;">We combine cutting-edge technology with experienced ground teams to deliver a moving experience unlike any other in India.</p>
+        <a href="pages/services.html" class="btn btn-primary">Explore Services <span class="material-symbols-outlined">arrow_forward</span></a>
+      </div>
+      <div style="flex:1;min-width:280px;display:flex;flex-direction:column;gap:0.5rem;">
+        <div class="why-item">
+          <div class="why-icon" style="background:#e8f1fb;"><span class="material-symbols-outlined" style="color:#0a66c2;">route</span></div>
+          <div><h4 style="font-size:1rem;font-weight:800;margin-bottom:0.375rem;">AI-Optimized Routes</h4><p style="font-size:0.875rem;color:#64748b;line-height:1.5;">Our AI engine calculates the fastest, safest routes across India in real-time, avoiding delays.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon" style="background:#dcfce7;"><span class="material-symbols-outlined" style="color:#16a34a;">verified_user</span></div>
+          <div><h4 style="font-size:1rem;font-weight:800;margin-bottom:0.375rem;">Fully Insured Transit</h4><p style="font-size:0.875rem;color:#64748b;line-height:1.5;">Every shipment comes with basic transit insurance. Upgrade for comprehensive coverage of high-value items.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon" style="background:#fef9c3;"><span class="material-symbols-outlined" style="color:#d97706;">currency_rupee</span></div>
+          <div><h4 style="font-size:1rem;font-weight:800;margin-bottom:0.375rem;">Zero Hidden Charges</h4><p style="font-size:0.875rem;color:#64748b;line-height:1.5;">Transparent ₹ pricing with GST invoice included. What you see is exactly what you pay.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon" style="background:#f3e8ff;"><span class="material-symbols-outlined" style="color:#7c3aed;">support_agent</span></div>
+          <div><h4 style="font-size:1rem;font-weight:800;margin-bottom:0.375rem;">24/7 Customer Support</h4><p style="font-size:0.875rem;color:#64748b;line-height:1.5;">Round-the-clock assistance via phone, email, and our AI chat for all your queries.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section" id="reviews" style="background:white;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Customer Reviews</div>
+      <h2>What Our Clients Say</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card card-p" style="border:none;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+        <div class="testimonial-quote">"</div>
+        <div class="stars" style="margin-bottom:1rem;"><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span></div>
+        <p style="color:#475569;line-height:1.7;margin-bottom:1.5rem;">Moving from Delhi to Bangalore was so smooth! FatShe packed everything perfectly. Not a single item was damaged. Highly recommend!</p>
+        <div style="display:flex;align-items:center;gap:0.875rem;">
+          <div style="width:3rem;height:3rem;border-radius:50%;background:linear-gradient(135deg,#0a66c2,#0891b2);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:1.1rem;flex-shrink:0;">R</div>
+          <div><div style="font-weight:700;font-size:0.9rem;">Rahul Verma</div><div style="font-size:0.75rem;color:#94a3b8;">Software Engineer, Bengaluru</div></div>
+        </div>
+      </div>
+      <div class="card card-p" style="border:none;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+        <div class="testimonial-quote">"</div>
+        <div class="stars" style="margin-bottom:1rem;"><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span></div>
+        <p style="color:#475569;line-height:1.7;margin-bottom:1.5rem;">Used them for our office relocation. The team was extremely disciplined and handled our server racks with extreme precision and care.</p>
+        <div style="display:flex;align-items:center;gap:0.875rem;">
+          <div style="width:3rem;height:3rem;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:1.1rem;flex-shrink:0;">P</div>
+          <div><div style="font-weight:700;font-size:0.9rem;">Priya Sharma</div><div style="font-size:0.75rem;color:#94a3b8;">CTO, TechStartup Pvt Ltd, Noida</div></div>
+        </div>
+      </div>
+      <div class="card card-p" style="border:none;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+        <div class="testimonial-quote">"</div>
+        <div class="stars" style="margin-bottom:1rem;"><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span></div>
+        <p style="color:#475569;line-height:1.7;margin-bottom:1.5rem;">Transparent pricing with no hidden costs. The instant quote tool showed ₹12,000 and the final bill was exactly the same. Amazing!</p>
+        <div style="display:flex;align-items:center;gap:0.875rem;">
+          <div style="width:3rem;height:3rem;border-radius:50%;background:linear-gradient(135deg,#d97706,#f59e0b);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:1.1rem;flex-shrink:0;">A</div>
+          <div><div style="font-weight:700;font-size:0.9rem;">Anita Gupta</div><div style="font-size:0.75rem;color:#94a3b8;">Home Owner, Gurgaon</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Advertisement Banner -->
+<section style="padding:0 2rem 4rem;">
+  <div class="container">
+    <div class="ad-banner">
+      <div>
+        <h3>To Place Your Advertisement</h3>
+        <p style="opacity:0.85;font-size:0.9rem;margin-top:0.25rem;">Reach thousands of customers across Delhi NCR and all major Indian cities</p>
+      </div>
+      <a href="tel:8121951331" class="ad-cta">Call: 8121951331</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="section-header"><div class="section-tag">Connect With Us</div><h2>Get In Touch</h2></div>
+    <div class="card" style="display:flex;flex-wrap:wrap;overflow:hidden;border:none;box-shadow:0 8px 40px rgba(0,0,0,0.08);">
+      <div style="flex:1;min-width:280px;padding:2.5rem;">
+        <h3 style="font-size:1.5rem;font-weight:900;margin-bottom:1.5rem;">Office Information</h3>
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
+          <div style="display:flex;gap:0.875rem;align-items:flex-start;">
+            <div style="width:2.5rem;height:2.5rem;background:#e8f1fb;border-radius:0.625rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-outlined" style="color:var(--primary);font-size:1.1rem;">pin_drop</span></div>
+            <div><p style="font-weight:700;margin-bottom:0.125rem;">Headquarters</p><p style="color:#64748b;font-size:0.9rem;">FatShe™ Packers Movers<br/>IFEM, Plot No. 2, 2nd Floor<br/>Kapil Vihar, Delhi – 110034</p></div>
+          </div>
+          <div style="display:flex;gap:0.875rem;align-items:flex-start;">
+            <div style="width:2.5rem;height:2.5rem;background:#e8f1fb;border-radius:0.625rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-outlined" style="color:var(--primary);font-size:1.1rem;">call</span></div>
+            <div><p style="font-weight:700;margin-bottom:0.125rem;">Phone Support</p><p style="color:#64748b;font-size:0.9rem;"><a href="tel:8097631623" style="color:#0a66c2;font-weight:600;">Airtel: 8097631623</a><br/><a href="tel:8121951331" style="color:#0a66c2;font-weight:600;">Jio: 8121951331</a></p></div>
+          </div>
+          <div style="display:flex;gap:0.875rem;align-items:flex-start;">
+            <div style="width:2.5rem;height:2.5rem;background:#e8f1fb;border-radius:0.625rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-outlined" style="color:var(--primary);font-size:1.1rem;">schedule</span></div>
+            <div><p style="font-weight:700;margin-bottom:0.125rem;">Office Hours</p><p style="color:#64748b;font-size:0.9rem;">Monday – Saturday: 10:00 AM – 8:00 PM<br/><span style="color:#dc2626;font-weight:600;">Sunday: Closed</span></p></div>
+          </div>
+          <div style="display:flex;gap:0.875rem;align-items:flex-start;">
+            <div style="width:2.5rem;height:2.5rem;background:#e8f1fb;border-radius:0.625rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-outlined" style="color:var(--primary);font-size:1.1rem;">mail</span></div>
+            <div><p style="font-weight:700;margin-bottom:0.125rem;">Email</p><p style="color:#64748b;font-size:0.9rem;"><a href="mailto:contact@sheetal.net" style="color:#0a66c2;">contact@sheetal.net</a></p></div>
+          </div>
+        </div>
+        <div style="margin-top:1.75rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <a href="tel:8097631623" class="btn btn-primary" style="font-family:'Plus Jakarta Sans',sans-serif;"><span class="material-symbols-outlined">call</span> Airtel</a>
+          <a href="tel:8121951331" class="btn" style="background:#0f9d58;color:white;font-family:'Plus Jakarta Sans',sans-serif;"><span class="material-symbols-outlined">call</span> Jio</a>
+          <a href="mailto:contact@sheetal.net" class="btn" style="background:#f1f5f9;font-family:'Plus Jakarta Sans',sans-serif;"><span class="material-symbols-outlined">mail</span> Email</a>
+        </div>
+      </div>
+      <div style="flex:1;min-width:280px;min-height:380px;overflow:hidden;">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3499.0!2d77.1300!3d28.7100!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d01d6b4e4b4b1%3A0xa6c24f0b3f5a0c5!2sKapil+Vihar%2C+Pitampura%2C+Delhi%2C+110034!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;min-height:380px;display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.75rem;color:white;font-weight:800;font-size:1.1rem;margin-bottom:1rem;">
+          <div style="width:2.25rem;height:2.25rem;background:var(--primary);border-radius:0.5rem;display:flex;align-items:center;justify-content:center;"><span class="material-symbols-outlined" style="font-size:1rem;color:white;">local_shipping</span></div>
+          FatShe™
+        </div>
+        <p class="footer-brand">Delhi NCR's most trusted packers & movers. Technology and a human touch for a seamless shifting experience.</p>
+        <p style="font-size:0.8rem;margin-top:1rem;line-height:1.8;color:#64748b;">
+          IFEM, Plot No. 2, 2nd Floor<br/>Kapil Vihar, Delhi – 110034<br/>
+          <a href="tel:8121951331" style="color:#60a5fa;">8121951331</a> &nbsp;|&nbsp;
+          <a href="mailto:contact@sheetal.net" style="color:#60a5fa;">contact@sheetal.net</a>
+        </p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="pages/services.html#household">Home Relocation</a></li>
+          <li><a href="pages/services.html#office">Office Moving</a></li>
+          <li><a href="pages/services.html#storage">Warehousing</a></li>
+          <li><a href="pages/services.html#vehicle">Vehicle Transport</a></li>
+          <li><a href="pages/services.html#interstate">Interstate Moving</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#" onclick="showToast('About Us page coming soon!','info');return false;">About Us</a></li>
+          <li><a href="#" onclick="showToast('Safety protocols – call 8121951331','info');return false;">Safety Protocols</a></li>
+          <li><a href="#" onclick="showToast('Terms – contact@sheetal.net','info');return false;">Terms of Service</a></li>
+          <li><a href="#" onclick="showToast('Privacy – contact@sheetal.net','info');return false;">Privacy Policy</a></li>
+          <li><a href="pages/login.html">Login / Register</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <p style="font-size:0.875rem;margin-bottom:1rem;">Get moving tips and exclusive offers delivered to your inbox.</p>
+        <div class="newsletter-form"><input type="email" placeholder="Your email address" /><button><span class="material-symbols-outlined" style="font-size:1rem;">send</span></button></div>
+        <div style="margin-top:1.5rem;">
+          <h4>Office Hours</h4>
+          <p style="font-size:0.85rem;line-height:1.8;"><span style="color:white;font-weight:600;">Mon – Sat</span> &nbsp;10:00 AM – 8:00 PM<br/><span style="color:#f87171;font-weight:600;">Sunday</span> &nbsp;Closed</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 FatShe™ Logistics Solutions Pvt Ltd. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#" onclick="showToast('Terms – contact@sheetal.net','info');return false;">Terms</a>
+        <a href="#" onclick="showToast('Privacy – contact@sheetal.net','info');return false;">Privacy</a>
+        <a href="pages/services.html">Services</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- AI Chat Widget -->
+<div class="ai-chat-widget">
+  <div class="ai-chat-window" id="ai-chat-window">
+    <div class="ai-chat-header">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <div class="ai-chat-avatar"><span class="material-symbols-outlined" style="font-size:1rem;">smart_toy</span></div>
+        <div class="ai-chat-meta"><h5>FatShe AI Assistant</h5><p>Always here to help</p></div>
+      </div>
+      <button class="ai-chat-close"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="ai-chat-messages">
+      <div class="chat-bubble">
+        <div class="bubble-content">Hello! 👋 How can I help with your relocation today? Ask about pricing, booking, or tracking!</div>
+        <div class="bubble-time">Just now</div>
+      </div>
+    </div>
+    <div class="ai-chat-input">
+      <input type="text" placeholder="Type your message..." />
+      <button><span class="material-symbols-outlined" style="font-size:1rem;">send</span></button>
+    </div>
+  </div>
+  <button class="ai-chat-btn" id="ai-chat-btn">
+    <span class="material-symbols-outlined">chat_bubble</span>
+    <div class="ai-chat-badge"></div>
+  </button>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
